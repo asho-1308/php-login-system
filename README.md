@@ -55,7 +55,7 @@ php-login-system/
 Clone or copy the repository into your local XAMPP web root directory (`C:\xampp\htdocs\php-login-system`):
 ```bash
 cd C:\xampp\htdocs
-git clone [https://github.com/asho-1308/](https://github.com/asho-1308/)<your-repo-name>.git php-login-system
+git clone https://github.com/asho-1308/php-login-system.git
 ```
 
 ### 2. Start Apache and MySQL
