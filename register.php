@@ -1,4 +1,5 @@
 <?php
+session_start();
 require_once "config.php";
 
 $name = $email = $password = $confirm_password = "";
@@ -68,6 +69,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $param_password = password_hash($password, PASSWORD_DEFAULT);
 
             if (mysqli_stmt_execute($stmt)) {
+                $_SESSION["toast"] = "Account created successfully! Please sign in.";
                 header("location: login.php");
                 exit;
             } else {

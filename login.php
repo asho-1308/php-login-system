@@ -53,6 +53,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                             $_SESSION["uid"] = $uid;
                             $_SESSION["name"] = $name;
                             $_SESSION["email"] = $db_email;
+                            $_SESSION["toast"] = "Welcome back, " . $name . "! Login successful.";
 
                             header("location: welcome.php");
                             exit;
@@ -82,6 +83,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <?php if (isset($_SESSION["toast"])): ?>
+        <div class="toast-notification" id="toastMsg">
+            <span class="toast-icon">✓</span>
+            <span><?php echo htmlspecialchars($_SESSION["toast"]); ?></span>
+            <button type="button" class="toast-close" onclick="dismissToast()">×</button>
+        </div>
+        <?php unset($_SESSION["toast"]); ?>
+    <?php endif; ?>
+
     <div class="auth-wrapper">
         <!-- Left Brand / Info Panel -->
         <div class="auth-side">
@@ -144,6 +154,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 btn.textContent = "Show";
             }
         }
+
+        function dismissToast() {
+            const toast = document.getElementById('toastMsg');
+            if (toast) {
+                toast.classList.add('hide');
+                setTimeout(() => toast.remove(), 350);
+            }
+        }
+        setTimeout(dismissToast, 4000);
     </script>
 </body>
 </html>
