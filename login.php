@@ -1,8 +1,6 @@
 <?php
-// Initialize the session
 session_start();
 
-// Check if the user is already logged in; if yes, redirect to welcome page
 if (isset($_SESSION["loggedin"]) && $_SESSION["loggedin"] === true) {
     header("location: welcome.php");
     exit;
@@ -14,7 +12,6 @@ $email = $password = "";
 $email_err = $password_err = $login_err = "";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    // 1. Validate Email
     if (empty(trim($_POST["email"]))) {
         $email_err = "Please enter your email address.";
     } elseif (!filter_var(trim($_POST["email"]), FILTER_VALIDATE_EMAIL)) {
@@ -23,14 +20,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $email = trim($_POST["email"]);
     }
 
-    // 2. Validate Password
     if (empty(trim($_POST["password"]))) {
         $password_err = "Please enter your password.";
     } else {
         $password = trim($_POST["password"]);
     }
 
-    // 3. Verify Credentials against database
     if (empty($email_err) && empty($password_err)) {
         $sql = "SELECT uid, name, email, password FROM users WHERE email = ?";
 
@@ -45,10 +40,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     mysqli_stmt_bind_result($stmt, $uid, $name, $db_email, $hashed_password);
                     if (mysqli_stmt_fetch($stmt)) {
                         if (password_verify($password, $hashed_password)) {
-                            // Regenerate session ID to prevent session fixation
                             session_regenerate_id(true);
 
-                            // Store user details in session variables
                             $_SESSION["loggedin"] = true;
                             $_SESSION["uid"] = $uid;
                             $_SESSION["name"] = $name;
@@ -93,7 +86,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <?php endif; ?>
 
     <div class="auth-wrapper">
-        <!-- Left Brand / Info Panel -->
         <div class="auth-side">
             <div class="brand-pill">PHP + MySQL Auth</div>
             <h1>Welcome back to your workspace.</h1>
@@ -105,7 +97,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             </ul>
         </div>
 
-        <!-- Right Form Panel -->
         <div class="auth-main">
             <div class="form-header">
                 <h2>Sign in</h2>
@@ -130,6 +121,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     <div class="password-wrap">
                         <input type="password" id="password" name="password" placeholder="Enter your password" class="<?php echo !empty($password_err) ? 'input-error' : ''; ?>">
                         <button type="button" class="toggle-pw" onclick="togglePassword('password', this)">Show</button>
+                    </div>
+                    <div style="text-align: right; margin-top: 8px;">
+                        <a href="forgot_password.php" style="font-size: 0.88rem; color: #059669; font-weight: 600; text-decoration: none;">Forgot password?</a>
                     </div>
                     <?php if (!empty($password_err)): ?>
                         <span class="error"><?php echo $password_err; ?></span>
